@@ -73,22 +73,18 @@
         </div>
 
         <nav class="main-nav" aria-label="Main navigation">
-          <p class="nav-label">MENU</p>
-          <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
-          <button class="nav-link" data-view="my-map"><span class="nav-icon">⌖</span>My map <span class="nav-count" id="nav-country-count">0</span></button>
-          <button class="nav-link" data-view="explorer"><span class="nav-icon">◎</span>Explorer</button>
-          <button class="nav-link" data-view="wishlist"><span class="nav-icon">♡</span>Wishlist <span class="nav-count" id="nav-wishlist-count">0</span></button>
+          <div class="nav-board-heading"><p class="nav-label">GATES</p><span class="nav-board-count">03 ROUTES</span></div>
+          <button class="nav-link active" data-view="my-map"><span class="nav-icon">⌖</span><span class="nav-copy"><span class="nav-title">My map</span><span class="nav-description" aria-hidden="true">COUNTRY LOG</span></span><span class="nav-count" id="nav-country-count" aria-label="Countries been to">0</span></button>
+          <button class="nav-link" data-view="explorer"><span class="nav-icon">◎</span><span class="nav-copy"><span class="nav-title">Explorer</span><span class="nav-description" aria-hidden="true">FIND TRAVELERS</span></span><span class="nav-readout" aria-hidden="true">OPEN</span></button>
+          <button class="nav-link" data-view="wishlist"><span class="nav-icon">♡</span><span class="nav-copy"><span class="nav-title">Wishlist</span><span class="nav-description" aria-hidden="true">SAVED PLACES</span></span><span class="nav-count" id="nav-wishlist-count" aria-label="Saved places">0</span></button>
         </nav>
 
         <div class="sidebar-bottom">
-          <div class="invite-card">
-            <span class="invite-spark">✳</span>
-            <strong>Good trips are better shared.</strong>
-            <p>Know someone who loves to travel?</p>
-            <button id="invite-button">Invite a friend <span>↗</span></button>
+          <div class="utility-board">
+            <div class="nav-board-heading"><p class="nav-label">ACCOUNT</p><span class="nav-board-count">SETTINGS</span></div>
+            <button class="nav-link settings-link" data-view="profile"><span class="nav-icon">⚙</span><span class="nav-copy"><span class="nav-title">Profile & settings</span><span class="nav-description" aria-hidden="true">PROFILE DETAILS</span></span><span class="nav-readout" aria-hidden="true">EDIT</span></button>
+            <button class="nav-link logout-link" id="logout-button" type="button"><span class="nav-icon">↪</span><span class="nav-copy"><span class="nav-title">Sign out</span><span class="nav-description" aria-hidden="true">END SESSION</span></span><span class="nav-readout" aria-hidden="true">EXIT</span></button>
           </div>
-          <button class="nav-link settings-link" data-view="profile"><span class="nav-icon">⚙</span>Profile & settings</button>
-          <button class="nav-link logout-link" id="logout-button" type="button"><span class="nav-icon">↪</span>Sign out</button>
           <div class="sidebar-footer"><span class="online-dot"></span><span id="profile-visibility-label">Your profile is public</span></div>
         </div>
       </aside>
@@ -96,7 +92,7 @@
       <main class="main-content">
         <div class="demo-banner" id="demo-banner" role="status" hidden>Local demo — sample data only. Your changes are saved in this browser and are not shared.</div>
         <header class="topbar">
-          <div class="breadcrumb"><span>My space</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">Overview</strong></div>
+          <div class="breadcrumb"><span>My space</span><span class="crumb-slash">/</span><strong id="breadcrumb-current">My map</strong></div>
           <div class="topbar-actions">
             <label class="global-search"><span>⌕</span><input id="destination-search" type="search" aria-label="Search for a destination or traveler" placeholder="Where are you headed?" autocomplete="off"><kbd>⌘ K</kbd></label>
             <button class="notification-button" aria-label="Notifications">♧<i></i></button>
@@ -118,19 +114,29 @@
 
           <section class="stats-grid" aria-label="Travel statistics">
             <article class="stat-card stat-countries">
-              <div class="stat-label">COUNTRIES VISITED <span class="stat-symbol">↗</span></div>
-              <div class="stat-bottom"><strong id="country-total">0</strong><span class="stat-note"><span class="tiny-flag">🌍</span> across the globe</span></div>
+              <div class="stat-label">COUNTRIES BEEN TO <span class="stat-symbol">↗</span></div>
+              <div class="stat-bottom"><strong id="country-total">0</strong><span class="stat-note">countries you’ve been to</span></div>
+              <div class="visited-flags" id="visited-country-flags" aria-label="Flags for countries you’ve been to"></div>
+              <button class="visited-management-button" id="manage-visited-countries" type="button">Manage countries</button>
               <div class="stat-decoration">✳</div>
             </article>
-            <article class="stat-card">
+            <article class="stat-card last-country-card">
+              <div class="boarding-pass-main">
+                <div class="boarding-pass-brand"><span>LIGHTSPEEDERS AIR</span><span>TRAVEL RECORD</span></div>
+                <div class="stat-label">LAST TRIP <span class="stat-symbol">✈</span></div>
+                <div class="last-country-value" id="last-visited-country">None yet</div>
+                <div class="last-trip-date"><span>TRAVEL DATE</span><strong id="last-trip-date">—</strong></div>
+              </div>
+              <div class="boarding-pass-stub" aria-hidden="true">
+                <span>TRIP PASS</span>
+                <span class="boarding-stamp">✈</span>
+                <span class="boarding-barcode"></span>
+              </div>
+            </article>
+            <article class="stat-card stat-continents">
               <div class="stat-label">CONTINENTS <span class="stat-symbol">⌖</span></div>
               <div class="stat-bottom"><strong id="continent-total">0</strong><span class="stat-note">continents explored</span></div>
               <div class="continent-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-            </article>
-            <article class="stat-card">
-              <div class="stat-label">WISHLIST <span class="stat-symbol">♡</span></div>
-              <div class="stat-bottom"><strong id="wishlist-total">0</strong><span class="stat-note">places calling your name</span></div>
-              <div class="wishlist-decoration">✧</div>
             </article>
           </section>
 
@@ -140,16 +146,16 @@
                 <div><p class="eyebrow">YOUR FOOTPRINT</p><h2>The world, so far <span class="heading-spark">✳</span></h2></div>
                 <button class="text-button" data-view="my-map">Explore my map <span>↗</span></button>
               </div>
-              <div class="map-wrap" aria-label="World map showing visited countries">
+              <div class="map-wrap" aria-label="World map showing countries you’ve been to">
                 <svg class="world-map" viewBox="0 0 840 420" role="img" aria-labelledby="map-title">
-                  <title id="map-title">World country boundaries with your visited countries highlighted</title>
+                  <title id="map-title">World country boundaries with countries you’ve been to highlighted</title>
                   <defs>
                     <pattern id="map-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dddcd3"/></pattern>
                   </defs>
                   <rect width="840" height="420" fill="url(#map-dots)"/>
                   <g class="country-layer" id="map-countries"></g>
                 </svg>
-                <div class="map-legend"><span><i class="legend-visited"></i> Countries you’ve visited</span></div>
+                <div class="map-legend"><span><i class="legend-visited"></i> Countries you’ve been to</span></div>
                 <div class="map-caption"><span class="map-caption-star">✳</span><span><strong>0 countries</strong> and counting<br><small>There’s still so much out there.</small></span></div>
               </div>
             </article>
@@ -171,13 +177,6 @@
           </section>
 
           <section class="bottom-layout" id="details-layout" hidden>
-            <article class="panel countries-panel" id="countries-detail">
-              <div class="panel-heading">
-                <div><p class="eyebrow">STAMPED IN YOUR PASSPORT</p><h2>Recently explored</h2></div>
-                <button class="text-button" data-view="my-map">All 0 countries <span>→</span></button>
-              </div>
-              <div class="country-list" id="country-list"></div>
-            </article>
             <article class="panel wishlist-panel" id="wishlist-detail">
               <div class="panel-heading">
                 <div><p class="eyebrow">SOMEDAY, SOON</p><h2>On the wishlist <span class="heading-heart">♡</span></h2></div>
@@ -205,7 +204,7 @@
                 <button class="explorer-mode active" id="personal-map-tab" type="button" role="tab" aria-selected="true" aria-controls="explorer-map-panel" data-explorer-mode="personal">My map <span>✳</span></button>
                 <button class="explorer-mode" id="community-map-tab" type="button" role="tab" aria-selected="false" aria-controls="explorer-map-panel" data-explorer-mode="community">Community map <span>◎</span></button>
               </div>
-              <span class="explorer-mode-caption" id="explorer-mode-caption">Just your visited countries</span>
+              <span class="explorer-mode-caption" id="explorer-mode-caption">Just places you’ve been</span>
             </div>
 
             <div class="explorer-layout">
@@ -214,25 +213,33 @@
                   <div><p class="eyebrow" id="explorer-map-eyebrow">YOUR FOOTPRINT</p><h2 id="explorer-map-title">Your scratch map</h2></div>
                   <span class="explorer-map-total" id="explorer-map-total">18 places</span>
                 </div>
-                <div class="map-wrap explorer-map-wrap" id="explorer-map-host" aria-label="Interactive world map. Select a country to see who has visited."></div>
-                <div class="explorer-map-legend" id="explorer-map-legend"><span><i class="legend-visited"></i> Countries you’ve visited</span></div>
+                <div class="map-wrap explorer-map-wrap" id="explorer-map-host" aria-label="Interactive world map. Select a country to see who has been there."></div>
+                <div class="explorer-map-legend" id="explorer-map-legend"><span><i class="legend-visited"></i> Countries you’ve been to</span></div>
                 <p class="explorer-map-help">Select a country on the map to see who’s been there. Map data: Natural Earth.</p>
               </article>
 
               <aside class="panel explorer-people-panel" aria-live="polite">
                 <p class="eyebrow">FIND PEOPLE WHO KNOW A PLACE</p>
                 <h2>Who’s been there?</h2>
-                <p class="explorer-intro">Choose a country or select a pin on the map to find travelers who’ve visited.</p>
+                <p class="explorer-intro">Choose a country or select a pin on the map to find travelers who’ve been there.</p>
                 <label class="dialog-label" for="explorer-country">COUNTRY</label>
                 <select id="explorer-country" class="explorer-country-select">
                   <option value="">Choose a country…</option>
                 </select>
+                <section id="recommendation-board" class="recommendation-board" hidden aria-labelledby="recommendation-board-title">
+                  <div class="recommendation-board-heading">
+                    <div><p class="eyebrow">COMMUNITY TRAVEL BOARD</p><h3 id="recommendation-board-title">Top recommendations</h3></div>
+                    <span id="recommendation-board-country"></span>
+                  </div>
+                  <div id="recommendation-categories" class="recommendation-categories"></div>
+                  <p class="recommendation-board-note">Ranked by recommendations shared by public travelers.</p>
+                </section>
                 <div class="explorer-results-heading">
                   <strong id="explorer-results-title">Choose a country to get started</strong>
                   <span id="explorer-results-count"></span>
                 </div>
                 <div id="explorer-traveler-list" class="explorer-traveler-list"></div>
-                <p class="community-data-note" id="community-data-note">Community map shows countries visited by public profiles.</p>
+                <p class="community-data-note" id="community-data-note">Community map shows countries public travelers have been to.</p>
               </aside>
             </div>
           </section>
@@ -242,13 +249,35 @@
 
     <dialog id="country-dialog" class="country-dialog">
       <form method="dialog" id="country-form">
-        <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+        <button class="dialog-close" type="button" data-close-dialog="country-dialog" aria-label="Close">×</button>
         <p class="eyebrow">ANOTHER PIN ON YOUR MAP</p>
         <h2 id="dialog-title">Where have you been?</h2>
         <p class="dialog-description" id="dialog-description">Add a country to your travel story. Your map will update as you go.</p>
         <label class="dialog-label" for="country-name">COUNTRY</label>
-        <input id="country-name" class="dialog-input" type="text" list="country-options" placeholder="Start typing a country…" required autocomplete="off">
-        <datalist id="country-options"></datalist>
+        <div class="country-picker" id="country-picker">
+          <input id="country-name" class="dialog-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="country-options" placeholder="Choose or search a country…" required autocomplete="off">
+          <button class="country-picker-toggle" id="country-picker-toggle" type="button" aria-label="Show country options" aria-expanded="false" aria-controls="country-options">⌄</button>
+          <div class="country-options" id="country-options" role="listbox" hidden></div>
+        </div>
+        <fieldset class="travel-recommendations" id="travel-recommendations">
+          <legend>SHARE A TRAVEL TIP</legend>
+          <p class="recommendation-requirement">Add at least one recommendation before saving this country.</p>
+          <div class="recommendation-fields">
+            <div class="recommendation-field">
+              <label class="dialog-label" for="food-recommendation">FOOD / DRINKS</label>
+              <input class="dialog-input" id="food-recommendation" type="text" maxlength="120" placeholder="A dish, cafe, or local drink">
+            </div>
+            <div class="recommendation-field">
+              <label class="dialog-label" for="place-recommendation">PLACES TO VISIT</label>
+              <input class="dialog-input" id="place-recommendation" type="text" maxlength="120" placeholder="A neighborhood, landmark, or hidden gem">
+            </div>
+            <div class="recommendation-field">
+              <label class="dialog-label" for="activity-recommendation">ACTIVITIES</label>
+              <input class="dialog-input" id="activity-recommendation" type="text" maxlength="120" placeholder="An experience worth making time for">
+            </div>
+          </div>
+        </fieldset>
+        <label class="latest-country-toggle" id="latest-country-toggle"><input id="is-latest-country" type="checkbox"> Mark as my latest country</label>
         <p class="dialog-error" id="dialog-error" aria-live="polite"></p>
         <button class="primary-button dialog-submit" id="dialog-submit" value="default">Add to my map <span>→</span></button>
       </form>
@@ -257,14 +286,18 @@
     <dialog id="profile-dialog" class="country-dialog">
       <form id="profile-form">
         <button class="dialog-close" type="button" data-close-dialog="profile-dialog" aria-label="Close">×</button>
-        <p class="eyebrow">YOUR SPACE IN THE WORLD</p>
+        <p class="eyebrow">PASSPORT DETAILS</p>
         <h2>Edit your profile</h2>
-        <p class="dialog-description">Choose whether other Lightspeeders can see your profile and visited countries.</p>
+        <p class="dialog-description">Choose whether other Lightspeeders can see your profile and the countries you’ve been to.</p>
         <label class="dialog-label" for="profile-name">DISPLAY NAME</label>
         <input id="profile-name" class="dialog-input" type="text" maxlength="60" required>
         <label class="dialog-label" for="profile-username">USERNAME</label>
         <input id="profile-username" class="dialog-input" type="text" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required>
-        <label class="dialog-label" for="profile-location">LOCATION (OPTIONAL)</label>
+        <label class="dialog-label" for="profile-country">CURRENT LOCATION (OPTIONAL)</label>
+        <select id="profile-country" class="dialog-input">
+          <option value="">Choose a country…</option>
+        </select>
+        <label class="dialog-label" for="profile-location">CITY OR REGION (OPTIONAL)</label>
         <input id="profile-location" class="dialog-input" type="text" maxlength="80">
         <label class="dialog-label" for="profile-avatar">PROFILE PHOTO URL (OPTIONAL)</label>
         <input id="profile-avatar" class="dialog-input" type="url" maxlength="500" placeholder="https://...">
@@ -280,6 +313,30 @@
       <div class="traveler-profile-card">
         <button class="dialog-close" type="button" data-close-dialog="traveler-dialog" aria-label="Close">×</button>
         <div id="traveler-profile-content"></div>
+      </div>
+    </dialog>
+
+    <dialog id="visited-countries-dialog" class="country-dialog visited-countries-dialog">
+      <div class="traveler-profile-card visited-countries-card">
+        <button class="dialog-close" type="button" data-close-dialog="visited-countries-dialog" aria-label="Close">×</button>
+        <p class="eyebrow">YOUR TRAVEL MAP</p>
+        <h2>Countries you’ve been to</h2>
+        <p class="dialog-description">View the tips you saved for each country, or remove a country with the × button.</p>
+        <div class="country-list" id="country-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="country-recommendations-dialog" class="country-dialog recommendation-detail-dialog">
+      <div class="recommendation-detail-card">
+        <button class="dialog-close" type="button" data-close-dialog="country-recommendations-dialog" aria-label="Close">×</button>
+        <p class="eyebrow">YOUR TRAVEL NOTES</p>
+        <div class="recommendation-detail-heading">
+          <h2 id="country-recommendations-title"></h2>
+          <span id="country-recommendations-flag" aria-hidden="true"></span>
+        </div>
+        <p class="dialog-description">See saved food, places, and activities for this country.</p>
+        <div class="recommendation-detail-list" id="country-recommendations-content"></div>
+        <button class="primary-button dialog-submit" id="edit-country-recommendations-button" type="button">Edit recommendations <span>→</span></button>
       </div>
     </dialog>
 

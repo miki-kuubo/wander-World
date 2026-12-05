@@ -6,6 +6,7 @@ The site is a static frontend. Vercel or GitHub Pages can serve the files; Supab
 
 1. Create a project at [supabase.com](https://supabase.com/).
 2. Open **SQL Editor**, create a query, paste in [`supabase/schema.sql`](./supabase/schema.sql), and run it.
+   If your project already exists, rerun the updated schema to add the current-location profile field, latest-country selection, and travel recommendation fields.
 3. Under **Integrations → Data API**, copy the **API URL** but remove the trailing `/rest/v1` (for example, change `https://your-project.supabase.co/rest/v1` to `https://your-project.supabase.co`). Find the **publishable key** under **Project Settings → API Keys** (the legacy `anon` key also works). Do not use or publish the `service_role` key.
 4. Put those two values in [`supabase-config.js`](./supabase-config.js) before deploying. Localhost ignores this config and uses demo data. The URL and publishable key are intended to be visible in browser code; the database policies in the SQL file enforce access.
 
@@ -55,7 +56,9 @@ If you don't want to create a Vercel account, GitHub Pages can host this static 
 
 ## Data visibility
 
-- Public profiles show the display name, username, optional location, bio, photo URL, and visited countries.
+- Country selectors use the UN member-state list plus Taiwan, Hong Kong, and Macau; maintain the list in `app.js`.
+- Public profiles show the display name, username, optional current location, bio, photo URL, visited countries, and travel recommendations.
+- Explorer recommendations are ranked from tips shared by public profiles; private profiles and their recommendations are not shown to other users.
 - Email addresses and wishlists are not shown to other users.
 - A private profile and its visited countries are excluded from community search and maps. The owner can still see and edit their own profile and entries.
 - Supabase RLS restricts profile/travel changes to the signed-in owner. Keep the SQL policies in place when changing the schema.
